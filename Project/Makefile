@@ -1,12 +1,12 @@
-.PHONY: b bh d dv r
+.PHONY: b bh d dv r backend-build frontend-build
 
 # compose build
 b: 
-	docker compose up --build
+	docker compose -f compose.yml -f compose.dev.yml up --build
 
 # compose build hidden
 bh:
-	docker compose up --build -d
+	docker compose -f compose.yml -f compose.dev.yml up --build -d
 
 # build backend
 backend-build:
