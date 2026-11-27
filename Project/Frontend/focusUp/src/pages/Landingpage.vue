@@ -774,7 +774,7 @@ onUnmounted(() => {
         <div :class="!isVisibleCTASection ? 'show-up-off-xl' : 'show-up-on' " class="transition-all duration-700 delay-200">
           <RouterLink
             to="/register"
-            class="w-full hover:border-[var(--text-color)] hover:shadow-2xl transition duration-100 border-2 border-transparent px-7 py-3 rounded-xl shadow-sm font-bold bg-[var(--surface-color)] flex items-center justify-center gap-2"
+            class="w-full hover:border-[var(--text-color)] hover:shadow-2xl transition-all duration-200 border-2 border-transparent px-7 py-3 rounded-xl shadow-sm font-bold bg-[var(--surface-color)] flex items-center justify-center gap-2"
           >
             <div class="flex items-center justify-center">
               <i class="fa-solid fa-bolt"></i>
@@ -785,7 +785,7 @@ onUnmounted(() => {
         <div :class="!isVisibleCTASection ? 'show-up-off-xl' : 'show-up-on' " class="transition-all duration-700 delay-200">
           <RouterLink
             to="/login"
-            class="w-full hover:border-[var(--text-color)] hover:shadow-2xl transition duration-100 border-2 border-transparent px-7 py-3 rounded-xl shadow-sm font-bold bg-[var(--surface-color)] flex items-center justify-center gap-2"
+            class="w-full hover:border-[var(--text-color)] hover:shadow-2xl transition-all duration-200 border-2 border-transparent px-7 py-3 rounded-xl shadow-sm font-bold bg-[var(--surface-color)] flex items-center justify-center gap-2"
           >
             <div class="flex items-center justify-center">
               <i class="fa-solid fa-arrow-right-to-bracket"></i>
