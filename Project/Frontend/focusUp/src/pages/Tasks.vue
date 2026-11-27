@@ -555,7 +555,7 @@ const filterAndSort = ref<boolean>(false)
 
           <section class="lg:col-span-2 pb-4 lg:pb-0">
             <div
-              class="flex items-center justify-center w-full base-element border-1 border-gray-200"
+              class="flex items-center justify-center w-full base-element"
             >
               <button
                 @click="showPopUpTask = true"
@@ -654,7 +654,7 @@ const filterAndSort = ref<boolean>(false)
               >
                 {{ ` ${day}, ${formatTime(date.getDate())} ${month} ${date.getFullYear()}` }}
               </div>
-              <div class="flex items-center justify-center border-1 border-gray-200">
+              <div class="flex items-center justify-center">
                 <button
                   @click="showPopUpTask = true"
                   class="select-none scale-animation-sm cursor-pointer flex justify-center items-center gap-2 bg-linear-to-r from-[var(--primary-color)] to-[var(--secondary-color)] w-full px-4 py-2 rounded-lg text-[var(--text-color-white)] text-nowrap font-semibold border border-gray-200 text-md"
