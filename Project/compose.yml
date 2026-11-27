@@ -12,8 +12,10 @@ services:
       ASPNETCORE_URLS: ${ASPNETCORE_URLS}
       ConnectionStrings__DefaultConnection: ${CONNECTION_STRING}
       Resend__ApiKey: ${RESEND_API_KEY}
+      Jwt__Secret: ${JWT_SECRET}
+      Jwt__Issuer: ${JWT_ISSUER}
+      Jwt__Audience: ${JWT_AUDIENCE}
     volumes:
-      - ./Backend/FocusUp:/app
       - ./Database:/app/database
       # - ./Database:/app/database:ro
       # - sqlite-data:/app/Data
