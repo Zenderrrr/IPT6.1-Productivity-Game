@@ -76,13 +76,13 @@ function changeChecked() {
         <div class="mt-1 flex items-center justify-start gap-2">
           <!-- Tags-->
           <slot></slot>
-          <Tag v-if="difficulty === 1 && !props.isCompleted && !props.isChecked" name="Einfach" color-hex="#f7fee7" text-color-hex="#00c951" border-color-hex="#00c951"></Tag>
-          <Tag v-if="difficulty === 2 && !props.isCompleted && !props.isChecked" name="Mittel" color-hex="#fefce8" text-color-hex="#efb100" border-color-hex="#efb100"></Tag>
-          <Tag v-if="difficulty === 3 && !props.isCompleted && !props.isChecked" name="Schwer" color-hex="#fef2f2" text-color-hex="#fb2c36" border-color-hex="#fb2c36"></Tag>
+          <Tag v-if="difficulty === 1 && !props.isCompleted && !props.isChecked" name="Einfach" color-hex="color-mix(in srgb, var(--accent-color) 12%, var(--surface-color))" text-color-hex="var(--accent-color)" border-color-hex="var(--accent-color)"></Tag>
+          <Tag v-if="difficulty === 2 && !props.isCompleted && !props.isChecked" name="Mittel" color-hex="color-mix(in srgb, var(--warning-color) 12%, var(--surface-color))" text-color-hex="var(--warning-color)" border-color-hex="var(--warning-color)"></Tag>
+          <Tag v-if="difficulty === 3 && !props.isCompleted && !props.isChecked" name="Schwer" color-hex="color-mix(in srgb, var(--error-color) 12%, var(--surface-color))" text-color-hex="var(--error-color)" border-color-hex="var(--error-color)"></Tag>
 
-          <Tag v-if="difficulty === 1 && (props.isCompleted || props.isChecked)" name="Einfach" color-hex="#d1d5dc" text-color-hex="#FFFFFF"></Tag>
-          <Tag v-if="difficulty === 2 && (props.isCompleted || props.isChecked)" name="Mittel" color-hex="#d1d5dc" text-color-hex="#FFFFFF"></Tag>
-          <Tag v-if="difficulty === 3 && (props.isCompleted || props.isChecked)" name="Schwer" color-hex="#d1d5dc" text-color-hex="#FFFFFF"></Tag>
+          <Tag v-if="difficulty === 1 && (props.isCompleted || props.isChecked)" name="Einfach" color-hex="var(--border-color)" text-color-hex="var(--text-color-light)"></Tag>
+          <Tag v-if="difficulty === 2 && (props.isCompleted || props.isChecked)" name="Mittel" color-hex="var(--border-color)" text-color-hex="var(--text-color-light)"></Tag>
+          <Tag v-if="difficulty === 3 && (props.isCompleted || props.isChecked)" name="Schwer" color-hex="var(--border-color)" text-color-hex="var(--text-color-light)"></Tag>
 
           <!-- Time-->
           <div
@@ -110,10 +110,10 @@ function changeChecked() {
         </div>
       </div>
       <div v-if="!props.isCompleted" class="group group-hover:opacity-100 opacity-0 flex duration-200 transition items-center justify-center gap-2">
-        <button @click="updateTask" class="hover:bg-gray-100 transition duration-200 cursor-pointer flex items-center justify-center text-[var(--text-color)] border-gray-500 border w-[35px] h-[35px] rounded-lg">
+        <button @click="updateTask" class="hover:bg-[var(--hover-light-color)] transition duration-200 cursor-pointer flex items-center justify-center text-[var(--text-color)] border-[var(--border-color)] border w-[35px] h-[35px] rounded-lg">
           <i class="fa-solid fa-pencil"></i>
         </button>
-        <button @click="deleteTask" class="hover:border-red-500 hover:text-red-500 transition duration-200 border-1 border-transparent cursor-pointer flex items-center justify-center text-red-400 bg-red-100 w-[35px] h-[35px] rounded-lg">
+        <button @click="deleteTask" class="hover:border-[var(--error-color)] hover:text-[var(--error-color)] transition duration-200 border-1 border-transparent cursor-pointer flex items-center justify-center text-[var(--error-color)] bg-[color-mix(in_srgb,var(--error-color)_12%,var(--surface-color))] w-[35px] h-[35px] rounded-lg">
           <i class="fa-solid fa-trash-can"></i>
         </button>
       </div>
@@ -196,7 +196,7 @@ function changeChecked() {
   top: 5px;
   width: 5px;
   height: 10px;
-  border: solid white;
+  border: solid var(--text-color-white);
   border-width: 0 3px 3px 0;
   -webkit-transform: rotate(45deg);
   -ms-transform: rotate(45deg);

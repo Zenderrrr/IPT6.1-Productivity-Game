@@ -6,8 +6,8 @@ import InsightCard from '@/components/ui/InsightCard.vue'
 import Tag from '@/components/ui/Tag.vue'
 import type { Stats } from '@/types/stats.ts'
 import VChart from 'vue-echarts'
-import { computed, onMounted, ref, watch, watchEffect } from 'vue'
-import { use } from 'echarts/core'
+import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
+import { color, use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import { LineChart, BarChart, PieChart, HeatmapChart } from 'echarts/charts'
 import {
@@ -26,7 +26,7 @@ import { useCategoryStore } from '@/stores/categoryStore.ts'
 import type { Productivity } from '@/types/productivity.ts'
 import categories from '@/components/ui/Categories.vue'
 import InsightCardList from '@/components/ui/InsightCardList.vue'
-import { applyUIMode, setUIMode } from '@/utils/modeUI.ts'
+import { applyUIMode } from '@/utils/modeUI.ts'
 import Loading from '@/components/ui/Loading.vue'
 import { activityHeatmapDays, buildActivityHeatmap } from '@/utils/activityHeatmap'
 
@@ -43,6 +43,61 @@ use([
   VisualMapComponent,
   TitleComponent,
 ])
+
+// Canvas charts need resolved colors; CSS var() values cannot be used directly.
+function readChartColors() {
+  const styles = getComputedStyle(document.documentElement)
+  const read = (name: string) => styles.getPropertyValue(name).trim()
+
+  return {
+    primary: read('--primary-color'),
+    secondary: read('--secondary-color'),
+    accent: read('--accent-color'),
+    warning: read('--warning-color'),
+    streak: read('--streak-color'),
+    surface: read('--surface-color'),
+    text: read('--text-color'),
+    muted: read('--text-color-light'),
+    border: read('--border-color'),
+  }
+}
+
+const chartColors = ref(readChartColors())
+let themeObserver: MutationObserver | undefined
+
+const chartAppearance = computed(() => ({
+  color: [
+    chartColors.value.primary,
+    chartColors.value.secondary,
+    chartColors.value.accent,
+    chartColors.value.warning,
+    chartColors.value.streak,
+  ],
+  textStyle: { color: chartColors.value.text },
+  tooltip: {
+    backgroundColor: chartColors.value.surface,
+    borderColor: chartColors.value.border,
+    textStyle: { color: chartColors.value.text },
+  },
+}))
+
+const chartAxis = computed(() => ({
+  axisLabel: { color: chartColors.value.muted },
+  axisLine: { lineStyle: { color: chartColors.value.border } },
+  axisTick: { lineStyle: { color: chartColors.value.border } },
+  splitLine: { lineStyle: { color: chartColors.value.border } },
+}))
+
+const heatmapColors = computed(() => {
+  const stops = [chartColors.value.surface, chartColors.value.primary]
+  if (stops.some((stop) => !color.parse(stop))) return []
+
+  return [0, 0.15, 0.4, 0.7, 1].map(
+    (level) => color.lerp(level, stops) ?? chartColors.value.primary,
+  )
+})
+
+onBeforeUnmount(() => themeObserver?.disconnect())
 
 // data
 const statsStore = useStatsStore()
@@ -79,7 +134,9 @@ const prodTrend = computed(() => {
 })
 
 const optionProductivity = computed(() => ({
+  ...chartAppearance.value,
   xAxis: {
+    ...chartAxis.value,
     data: labels.value ?? [],
   },
   grid: {
@@ -89,7 +146,7 @@ const optionProductivity = computed(() => ({
     top: 30,
     containLabel: true,
   },
-  yAxis: {},
+  yAxis: { ...chartAxis.value },
   series: [
     {
       type: 'bar',
@@ -98,7 +155,7 @@ const optionProductivity = computed(() => ({
         barBorderRadius: 10,
         borderWidth: 1,
         borderType: 'solid',
-        color: '#14B8A6',
+        color: chartColors.value.primary,
       },
     },
   ],
@@ -122,18 +179,20 @@ const taskPerCategory = computed(() => {
   }))
 })
 const optionDoughnut = computed(() => ({
+  ...chartAppearance.value,
   title: {
     text: totalTasksThisWeek.value ?? 0,
     subtext: 'Tasks',
     left: 'center',
     top: 'center',
     textStyle: {
+      color: chartColors.value.text,
       fontSize: '28px',
       fontWeight: 'bold',
     },
     subtextStyle: {
       fontSize: '12px',
-      color: '#64748B',
+      color: chartColors.value.muted,
     },
     itemGap: 3,
   },
@@ -149,6 +208,8 @@ const optionDoughnut = computed(() => ({
       type: 'pie',
       data: taskPerCategory.value,
       radius: ['50%', '70%'],
+      label: { color: chartColors.value.muted },
+      labelLine: { lineStyle: { color: chartColors.value.border } },
     },
   ],
 }))
@@ -161,18 +222,23 @@ const increaseXpPerDay = computed(() => {
   return (prodInfoInd.value ?? []).map((t) => t.xpGained)
 })
 const optionLine = computed(() => ({
+  ...chartAppearance.value,
   xAxis: {
+    ...chartAxis.value,
     data: labels.value ?? [],
   },
   yAxis: [
     {
+      ...chartAxis.value,
       type: 'value',
       position: 'left',
       splitLine: {
         show: true,
+        lineStyle: { color: chartColors.value.border },
       },
     },
     {
+      ...chartAxis.value,
       type: 'value',
       position: 'right',
       splitLine: {
@@ -193,10 +259,10 @@ const optionLine = computed(() => ({
       type: 'line',
       smooth: true,
       lineStyle: {
-        color: '#0EA5E9',
+        color: chartColors.value.secondary,
       },
       itemStyle: {
-        color: '#0EA5E9',
+        color: chartColors.value.secondary,
       },
       yAxisIndex: 0,
     },
@@ -205,10 +271,10 @@ const optionLine = computed(() => ({
       type: 'line',
       smooth: true,
       lineStyle: {
-        color: '#14B8A6',
+        color: chartColors.value.primary,
       },
       itemStyle: {
-        color: '#14B8A6',
+        color: chartColors.value.primary,
       },
       yAxisIndex: 1,
     },
@@ -234,7 +300,9 @@ const formatHeatmapTooltip: TooltipComponentOption['formatter'] = (params) => {
 }
 
 const optionHeatmap = computed(() => ({
+  ...chartAppearance.value,
   tooltip: {
+    ...chartAppearance.value.tooltip,
     position: 'top',
     confine: true,
     formatter: formatHeatmapTooltip,
@@ -247,21 +315,23 @@ const optionHeatmap = computed(() => ({
     containLabel: false,
   },
   xAxis: {
+    ...chartAxis.value,
     type: 'category',
     data: heatmap.value.weeks,
     splitArea: {
-      show: true,
+      show: false,
     },
     axisLabel: {
       show: false,
     },
   },
   yAxis: {
+    ...chartAxis.value,
     type: 'category',
     data: weekdays,
     inverse: true,
     splitArea: {
-      show: true,
+      show: false,
     },
   },
   visualMap: {
@@ -274,7 +344,7 @@ const optionHeatmap = computed(() => ({
     left: 'center',
     bottom: '15%',
     inRange: {
-      color: ['#f3f4f6', '#ebf8f7', '#96f7e4', '#14B8A6', '#0f766e'],
+      color: heatmapColors.value,
     },
   },
   series: [
@@ -293,7 +363,7 @@ const optionHeatmap = computed(() => ({
       emphasis: {
         itemStyle: {
           shadowBlur: 10,
-          shadowColor: 'rgba(0, 0, 0, 0.5)',
+          shadowColor: chartColors.value.border,
         },
       },
     },
@@ -360,6 +430,14 @@ async function getLastCompletedTasks() {
 
 onMounted(async () => {
   applyUIMode()
+  chartColors.value = readChartColors()
+  themeObserver = new MutationObserver(() => {
+    chartColors.value = readChartColors()
+  })
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class', 'style'],
+  })
 
   try {
     await statsStore.dashboard('20')
@@ -417,12 +495,12 @@ onMounted(async () => {
           title="Erledigte Task"
           svg="fa-solid fa-check"
           :card-value="statsStore.dashboardData?.tasksDone ?? 0"
-          primary-color="#14B8A6"
-          secondary-color="#ebf8f7"
+          primary-color="var(--primary-color)"
+          secondary-color="var(--primary-color-light)"
         >
           <div
             v-if="taskDoneTrend > 0"
-            class="flex justify-center items-center gap-1 text-xs mt-1 text-[var(--accent-color)] bg-green-50 rounded-full px-2 py-1 border border-[var(--accent-color)]"
+            class="flex justify-center items-center gap-1 text-xs mt-1 text-[var(--accent-color)] bg-[color-mix(in_srgb,var(--accent-color)_12%,var(--surface-color))] rounded-full px-2 py-1 border border-[var(--accent-color)]"
           >
             <div class="flex items-center justify-center">
               <i class="fa-solid fa-arrow-up"></i>
@@ -431,7 +509,7 @@ onMounted(async () => {
           </div>
           <div
             v-if="taskDoneTrend < 0"
-            class="flex justify-center items-center gap-1 text-xs mt-1 text-red-500 bg-red-50 rounded-full px-2 py-1 border border-red-500"
+            class="flex justify-center items-center gap-1 text-xs mt-1 text-[var(--error-color)] bg-[color-mix(in_srgb,var(--error-color)_12%,var(--surface-color))] rounded-full px-2 py-1 border border-[var(--error-color)]"
           >
             <div class="flex items-center justify-center">
               <i class="fa-solid fa-arrow-down"></i>
@@ -445,12 +523,12 @@ onMounted(async () => {
           title="Gesamt XP"
           svg="fa-solid fa-bolt"
           :card-value="statsStore.dashboardData?.totalXp ?? 0"
-          primary-color="#0EA5E9"
-          secondary-color="rgba(189, 234, 255, 0.63)"
+          primary-color="var(--secondary-color)"
+          secondary-color="var(--secondary-color-light)"
         >
           <div
             v-if="totalXpTrend > 0"
-            class="flex justify-center items-center gap-1 text-xs mt-1 text-[var(--accent-color)] bg-green-50 rounded-full px-2 py-1 border border-[var(--accent-color)]"
+            class="flex justify-center items-center gap-1 text-xs mt-1 text-[var(--accent-color)] bg-[color-mix(in_srgb,var(--accent-color)_12%,var(--surface-color))] rounded-full px-2 py-1 border border-[var(--accent-color)]"
           >
             <div class="flex items-center justify-center">
               <i class="fa-solid fa-arrow-up"></i>
@@ -459,7 +537,7 @@ onMounted(async () => {
           </div>
           <div
             v-if="totalXpTrend < 0"
-            class="flex justify-center items-center gap-1 text-xs mt-1 text-red-500 bg-red-50 rounded-full px-2 py-1 border border-red-500"
+            class="flex justify-center items-center gap-1 text-xs mt-1 text-[var(--error-color)] bg-[color-mix(in_srgb,var(--error-color)_12%,var(--surface-color))] rounded-full px-2 py-1 border border-[var(--error-color)]"
           >
             <div class="flex items-center justify-center">
               <i class="fa-solid fa-arrow-down"></i>
@@ -473,12 +551,12 @@ onMounted(async () => {
           title="⌀ Tasks pro Tag (letzte 7 Tage)"
           svg="fa-solid fa-chart-line"
           :card-value="Math.round(((statsStore.statsData?.tasksDone ?? 0) / 7) * 10) / 10"
-          primary-color="oklch(79.2% 0.209 151.711)"
-          secondary-color="oklch(96.2% 0.044 156.743)"
+          primary-color="var(--accent-color)"
+          secondary-color="color-mix(in srgb, var(--accent-color) 12%, var(--surface-color))"
         >
           <div
             v-if="taskPerDayTrend !== 0"
-            class="flex justify-center items-center gap-1 text-xs mt-1 text-[var(--accent-color)] bg-green-50 rounded-full px-2 py-1 border border-[var(--accent-color)]"
+            class="flex justify-center items-center gap-1 text-xs mt-1 text-[var(--accent-color)] bg-[color-mix(in_srgb,var(--accent-color)_12%,var(--surface-color))] rounded-full px-2 py-1 border border-[var(--accent-color)]"
           >
             <div class="flex items-center justify-center">
               <i class="fa-solid fa-arrow-up"></i>
@@ -487,7 +565,7 @@ onMounted(async () => {
           </div>
           <div
             v-if="taskPerDayTrend < 0"
-            class="flex justify-center items-center gap-1 text-xs mt-1 text-red-500 bg-red-50 rounded-full px-2 py-1 border border-red-500"
+            class="flex justify-center items-center gap-1 text-xs mt-1 text-[var(--error-color)] bg-[color-mix(in_srgb,var(--error-color)_12%,var(--surface-color))] rounded-full px-2 py-1 border border-[var(--error-color)]"
           >
             <div class="flex items-center justify-center">
               <i class="fa-solid fa-arrow-down"></i>
@@ -501,15 +579,15 @@ onMounted(async () => {
           title="Aktuelle Streak"
           svg="fa-solid fa-meteor"
           :card-value="statsStore.dashboardData?.streakCount ?? 0"
-          primary-color="oklch(83.7% 0.128 66.29)"
-          secondary-color="oklch(95.4% 0.038 75.164)"
+          primary-color="var(--streak-color)"
+          secondary-color="color-mix(in srgb, var(--streak-color) 12%, var(--surface-color))"
         >
           <div
             v-if="
               (statsStore.dashboardData?.streakCount ?? 0) >=
               (statsStore.dashboardData?.bestStreak ?? 0)
             "
-            class="flex justify-center items-center gap-1 text-xs mt-1 text-orange-400 bg-orange-50 rounded-full px-2 py-1 border border-orange-400"
+            class="flex justify-center items-center gap-1 text-xs mt-1 text-[var(--streak-color)] bg-[color-mix(in_srgb,var(--streak-color)_12%,var(--surface-color))] rounded-full px-2 py-1 border border-[var(--streak-color)]"
           >
             <div class="flex items-center justify-center">
               <i class="fa-solid fa-arrow-up"></i>
@@ -546,7 +624,7 @@ onMounted(async () => {
 
             <div
               v-if="prodTrend < 0"
-              class="w-fit flex items-center justify-center gap-2 text-sm text-red-500 bg-red-50 border border-red-500 rounded-full px-3 py-1.5"
+              class="w-fit flex items-center justify-center gap-2 text-sm text-[var(--error-color)] bg-[color-mix(in_srgb,var(--error-color)_12%,var(--surface-color))] border border-[var(--error-color)] rounded-full px-3 py-1.5"
             >
               <div class="flex justify-center items-center">
                 <i class="fa-solid fa-arrow-down"></i>
@@ -640,11 +718,12 @@ onMounted(async () => {
               <div class="flex items-center justify-center gap-2 text-sm text-[var(--text-color-light)]">
                 <span>Weniger</span>
                 <div class="flex gap-1.5 sm:gap-2 items-center justify-center">
-                  <div class="w-[12px] h-[12px] bg-gray-100 rounded-sm"></div>
-                  <div class="w-[12px] h-[12px] bg-[var(--primary-color-light)] rounded-sm"></div>
-                  <div class="w-[12px] h-[12px] bg-teal-200 rounded-sm"></div>
-                  <div class="w-[12px] h-[12px] bg-[var(--primary-color)] rounded-sm"></div>
-                  <div class="w-[12px] h-[12px] bg-teal-700 rounded-sm"></div>
+                  <div
+                    v-for="(heatmapColor, index) in heatmapColors"
+                    :key="index"
+                    :style="{ backgroundColor: heatmapColor }"
+                    class="w-[12px] h-[12px] rounded-sm"
+                  ></div>
                 </div>
                 <span>Mehr</span>
               </div>
@@ -697,7 +776,7 @@ onMounted(async () => {
 
           <RouterLink
             to="/allCompletedTasks"
-            class="w-fit hover:bg-gray-100 transition duration-75 cursor-pointer flex items-center justify-center gap-1 border text-sm border-[var(--border-color)] rounded-lg px-2 py-1 text-[var(--text-color-light)]"
+            class="w-fit hover:bg-[var(--hover-light-color)] transition duration-75 cursor-pointer flex items-center justify-center gap-1 border text-sm border-[var(--border-color)] rounded-lg px-2 py-1 text-[var(--text-color-light)]"
           >
             <span>Alle anzeigen</span>
             <i class="fa-solid fa-angle-right"></i>
@@ -730,16 +809,16 @@ onMounted(async () => {
                     v-if="lastTask.category !== null && lastTask.category !== undefined"
                     class="inline"
                     :name="lastTask.category.name"
-                    color-hex="#ebf8f7"
-                    text-color-hex="#14B8A6"
+                    color-hex="var(--primary-color-light)"
+                    text-color-hex="var(--primary-color)"
                   />
 
                   <Tag
                     v-if="lastTask.category === null || lastTask.category === undefined"
                     class="inline"
                     name="Keine"
-                    color-hex="#f9fafb"
-                    text-color-hex="#99a1af"
+                    color-hex="var(--background-color)"
+                    text-color-hex="var(--text-color-light)"
                   />
                 </td>
                 <td class="text-[var(--text-color-light)] text-sm">
@@ -760,7 +839,7 @@ onMounted(async () => {
 <style scoped>
 .active {
   background: var(--primary-color);
-  border: 1px solid var(--color-emerald-200);
+  border: 1px solid var(--primary-color);
   color: var(--text-color-white);
 }
 

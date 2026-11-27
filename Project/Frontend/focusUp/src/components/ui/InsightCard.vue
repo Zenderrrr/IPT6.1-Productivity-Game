@@ -36,40 +36,34 @@
 </template>
 
 <style scoped>
-  .success, .success .svgEl, .success .description, .success .title{
-    border-color: var(--color-green-500);
-    background-color: var(--color-green-50);
-    color: var(--color-green-500);
-  }
+.success {
+  --insight-color: var(--accent-color);
+}
 
-  .success:hover{
-    border-color: var(--color-green-600);
-  }
+.warning {
+  --insight-color: var(--warning-color);
+}
 
-  .warning, .warning .svgEl, .warning .description, .warning .title{
-    border-color: var(--color-yellow-500);
-    background-color: var(--color-yellow-50);
-  }
+.danger {
+  --insight-color: var(--error-color);
+}
 
-  .warning:hover{
-    border-color: var(--color-yellow-600);
-  }
+.info {
+  --insight-color: var(--secondary-color);
+}
 
-  .danger, .danger .svgEl, .danger .description, .danger .title{
-    border-color: var(--color-red-500);
-    background-color: var(--color-red-50);
-  }
+.success, .warning, .danger, .info {
+  border-color: color-mix(in srgb, var(--insight-color) 40%, var(--border-color));
+  background-color: color-mix(in srgb, var(--insight-color) 8%, var(--surface-color));
+}
 
-  .danger:hover{
-    border-color: var(--color-red-600);
-  }
+.success:hover, .warning:hover, .danger:hover, .info:hover {
+  border-color: var(--insight-color);
+}
 
-  .info, .info .svgEl, .info .description, .info .title{
-    border-color: var(--color-gray-500);
-    background-color: var(--color-gray-50);
-  }
-
-  .info:hover{
-    border-color: var(--color-green-600);
-  }
+.svgEl {
+  border-color: var(--insight-color, var(--primary-color));
+  background-color: color-mix(in srgb, var(--insight-color, var(--primary-color)) 12%, var(--surface-color));
+  color: var(--insight-color, var(--primary-color));
+}
 </style>

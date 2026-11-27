@@ -67,7 +67,7 @@ onMounted(async () => {
       <!-- Task item-->
       <div
         style="--delay: 1s"
-        class="appear w-full flex justify-start items-center gap-2 text-sm mt-5 bg-gray-50 px-3 sm:px-4 py-2 rounded-lg border border-gray-100"
+        class="appear w-full flex justify-start items-center gap-2 text-sm mt-5 bg-[var(--background-color)] px-3 sm:px-4 py-2 rounded-lg border border-[var(--border-color)]"
       >
         <div
           class="shrink-0 flex justify-center items-center w-[40px] h-[40px] border border-[var(--primary-color)] bg-[var(--primary-color-light)] text-[var(--primary-color)] rounded-lg"
@@ -95,7 +95,7 @@ onMounted(async () => {
           </div>
 
           <!-- divider-->
-          <div class="w-full h-0.5 bg-gray-100"></div>
+          <div class="w-full h-0.5 bg-[var(--hover-light-color)]"></div>
         </div>
 
         <div style="--delay: 2.5s" class="appear flex flex-col gap-3 mt-3">
@@ -110,7 +110,7 @@ onMounted(async () => {
           </div>
 
           <!-- divider-->
-          <div class="w-full h-0.5 bg-gray-100"></div>
+          <div class="w-full h-0.5 bg-[var(--hover-light-color)]"></div>
         </div>
 
         <div style="--delay: 3s" class="appear flex flex-col gap-3 mt-3">
@@ -127,7 +127,7 @@ onMounted(async () => {
           </div>
 
           <!-- divider-->
-          <div class="w-full h-0.5 bg-gray-100"></div>
+          <div class="w-full h-0.5 bg-[var(--hover-light-color)]"></div>
         </div>
 
         <div style="--delay: 3.5s" class="appear flex flex-col gap-3 mt-3">
@@ -144,7 +144,7 @@ onMounted(async () => {
           </div>
 
           <!-- divider-->
-          <div class="w-full h-0.5 bg-gray-100"></div>
+          <div class="w-full h-0.5 bg-[var(--hover-light-color)]"></div>
         </div>
       </div>
 
@@ -157,7 +157,7 @@ onMounted(async () => {
       </div>
 
       <!-- divider-->
-      <div style="--delay: 4.5s" class="appear w-full h-0.5 bg-gray-100 my-4"></div>
+      <div style="--delay: 4.5s" class="appear w-full h-0.5 bg-[var(--hover-light-color)] my-4"></div>
 
       <!-- Continue button-->
       <div class="flex flex-col sm:flex-row gap-2">

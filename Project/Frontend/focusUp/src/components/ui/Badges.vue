@@ -33,27 +33,16 @@
   }
 
   .unchecked{
-    background-color: oklch(96.7% 0.003 264.542);
+    background-color: var(--hover-light-color);
     box-shadow: none;
   }
 
-  html.dark .unchecked{
-    background-color: var(--surface-color);
-  }
-
   .unchecked div{
-    background-color: oklch(92.8% 0.006 264.531);
-  }
-
-  html.dark .unchecked div{
-    background-color: var(--background-color);
+    background-color: var(--border-color);
   }
 
   .unchecked span, .unchecked div{
     color: var(--text-color-light);
   }
 
-  html.dark .unchecked span, html.dark .unchecked div{
-    color: var(--primary-color);
-  }
 </style>

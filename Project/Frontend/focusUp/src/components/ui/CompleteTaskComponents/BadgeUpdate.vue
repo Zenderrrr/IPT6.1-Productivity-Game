@@ -49,7 +49,7 @@ function onSubmit() {
         </div>
 
         <!-- divider-->
-        <div class="appear w-full h-0.5 bg-gray-100 my-3"></div>
+        <div class="appear w-full h-0.5 bg-[var(--hover-light-color)] my-3"></div>
 
         <!-- Continue button-->
         <div

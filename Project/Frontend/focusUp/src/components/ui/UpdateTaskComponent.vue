@@ -98,12 +98,12 @@ onMounted(async () => {
 
         <div class="flex items-start justify-center flex-col gap-1.5">
           <label class="text-sm font-semibold ml-0.5" for="title">Task Titel *</label>
-          <input required v-model="title" class="input-hover w-full px-3 py-1 border border-gray-200 rounded-lg outline-[var(--primary-color)]" id="title" type="text" placeholder="Was musst du als nächstes machen?">
+          <input required v-model="title" class="input-hover w-full px-3 py-1 border border-[var(--border-color)] rounded-lg outline-[var(--primary-color)]" id="title" type="text" placeholder="Was musst du als nächstes machen?">
         </div>
 
         <div class="flex items-start justify-center flex-col gap-1.5">
           <label class="text-sm font-semibold ml-0.5" for="title">Beschreibung</label>
-          <textarea v-model="description" class="input-hover w-full px-3 py-1 border border-gray-200 rounded-lg outline-[var(--primary-color)] h-[100px]" id="title" placeholder="Füge details oder notizen hinzu ..."></textarea>
+          <textarea v-model="description" class="input-hover w-full px-3 py-1 border border-[var(--border-color)] rounded-lg outline-[var(--primary-color)] h-[100px]" id="title" placeholder="Füge details oder notizen hinzu ..."></textarea>
         </div>
 
         <div class="flex items-start justify-center gap-3 w-full">
@@ -111,15 +111,15 @@ onMounted(async () => {
           <div class="flex items-start justify-center flex-col gap-1.5 w-full h-full">
             <span class="text-sm font-semibold ml-0.5">Schwierigkeit *</span>
             <div class="flex items-start justify-center gap-1.5 w-full">
-                <button type="button" @click="setDifficulty(1)" :class="difficulty === 1 ? 'active-easy' : 'inactive' " class=" input-hover w-full cursor-pointer px-3 py-2 border border-gray-200 text-[var(--text-color-light)] text-sm font-semibold rounded-lg">Einfach</button>
-                <button type="button" @click="setDifficulty(2)" :class="difficulty === 2 ? 'active-medium' : 'inactive' " class="input-hover w-full cursor-pointer px-3 py-2 border border-gray-200 text-[var(--text-color-light)] text-sm font-semibold rounded-lg">Mittel</button>
-                <button type="button" @click="setDifficulty(3)" :class="difficulty === 3 ? 'active-hard' : 'inactive' " class="input-hover w-full cursor-pointer px-3 py-2 border border-gray-200 text-[var(--text-color-light)] text-sm font-semibold rounded-lg">Schwer</button>
+                <button type="button" @click="setDifficulty(1)" :class="difficulty === 1 ? 'active-easy' : 'inactive' " class=" input-hover w-full cursor-pointer px-3 py-2 border border-[var(--border-color)] text-[var(--text-color-light)] text-sm font-semibold rounded-lg">Einfach</button>
+                <button type="button" @click="setDifficulty(2)" :class="difficulty === 2 ? 'active-medium' : 'inactive' " class="input-hover w-full cursor-pointer px-3 py-2 border border-[var(--border-color)] text-[var(--text-color-light)] text-sm font-semibold rounded-lg">Mittel</button>
+                <button type="button" @click="setDifficulty(3)" :class="difficulty === 3 ? 'active-hard' : 'inactive' " class="input-hover w-full cursor-pointer px-3 py-2 border border-[var(--border-color)] text-[var(--text-color-light)] text-sm font-semibold rounded-lg">Schwer</button>
             </div>
           </div>
 
           <div class="flex items-start justify-center flex-col gap-1.5 w-full">
             <label class="text-sm font-semibold ml-0.5" for="title">Dauer (min) *</label>
-            <input required v-model="duration" class="input-hover w-full px-3 py-1 border border-gray-200 rounded-lg outline-[var(--primary-color)]" type="number" id="title" placeholder="30">
+            <input required v-model="duration" class="input-hover w-full px-3 py-1 border border-[var(--border-color)] rounded-lg outline-[var(--primary-color)]" type="number" id="title" placeholder="30">
           </div>
         </div>
 
@@ -127,7 +127,7 @@ onMounted(async () => {
 
           <div class="flex items-start justify-center flex-col gap-1.5 w-full">
             <label class="text-sm font-semibold ml-0.5" for="title">Kategorie</label>
-            <select v-model="categoryId" class="input-hover w-full px-3 py-1 border border-gray-200 rounded-lg outline-[var(--primary-color)]" id="title">
+            <select v-model="categoryId" class="input-hover w-full px-3 py-1 border border-[var(--border-color)] rounded-lg outline-[var(--primary-color)]" id="title">
               <option :value="null">Auswählen</option>
               <option v-for="category in categoryData" :key="category.id" :value="category.id">{{ category.name }}</option>
             </select>
@@ -135,45 +135,47 @@ onMounted(async () => {
 
           <div class="flex items-start justify-center flex-col gap-1.5 w-full">
             <label class="text-sm font-semibold ml-0.5" for="title">Abschlussdatum</label>
-            <input v-model="dueDate" class="input-hover cursor-pointer w-full px-3 py-1 border border-gray-200 rounded-lg outline-[var(--primary-color)]" type="date" id="title">
+            <input v-model="dueDate" class="input-hover cursor-pointer w-full px-3 py-1 border border-[var(--border-color)] rounded-lg outline-[var(--primary-color)]" type="date" id="title">
           </div>
         </div>
 
         <!-- divider-->
-        <div class="h-0.5 bg-gray-100 w-full"></div>
+        <div class="h-0.5 bg-[var(--hover-light-color)] w-full"></div>
 
         <!-- submit & cancel-->
         <div class="w-full flex justify-end items-center gap-3">
-          <button type="button" @click="cancel" class="hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition duration-200 cursor-pointer px-4 py-2 bg-transparent border border-gray-200 rounded-lg text-[var(--text-color-light)] font-semibold">Cancel</button>
+          <button type="button" @click="cancel" class="hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition duration-200 cursor-pointer px-4 py-2 bg-transparent border border-[var(--border-color)] rounded-lg text-[var(--text-color-light)] font-semibold">Cancel</button>
           <button type="submit" class="scale-animation-sm cursor-pointer px-4 py-2 bg-linear-to-r from-[var(--primary-color)] to-[var(--secondary-color)] border rounded-lg text-[var(--text-color-white)] font-semibold">Task bearbeiten</button>
         </div>
       </form>
 
-      <span v-if="error" class="text-red-400">{{ error }}</span>
+      <span v-if="error" class="text-[var(--error-color)]">{{ error }}</span>
   </PopUpWindow>
 </template>
 
 <style scoped>
   input, textarea, select {
+    background-color: var(--surface-color);
+    color: var(--text-color);
     padding: 10px 10px;
   }
 
   .active-easy{
-    background-color: oklch(98.6% 0.031 120.757);
-    border-color: oklch(72.3% 0.219 149.579);
+    background-color: color-mix(in srgb, var(--accent-color) 12%, var(--surface-color));
+    border-color: var(--accent-color);
     border-width: 1px;
-    color: oklch(72.3% 0.219 149.579);
+    color: var(--accent-color);
   }
   .active-medium{
-    background-color: oklch(98.7% 0.026 102.212);
-    border-color: oklch(79.5% 0.184 86.047);
+    background-color: color-mix(in srgb, var(--warning-color) 12%, var(--surface-color));
+    border-color: var(--warning-color);
     border-width: 1px;
-    color: oklch(79.5% 0.184 86.047);
+    color: var(--warning-color);
   }
   .active-hard{
-    background-color: oklch(97.1% 0.013 17.38);
-    border-color: oklch(63.7% 0.237 25.331);
+    background-color: color-mix(in srgb, var(--error-color) 12%, var(--surface-color));
+    border-color: var(--error-color);
     border-width: 1px;
-    color: oklch(63.7% 0.237 25.331);
+    color: var(--error-color);
   }
 </style>

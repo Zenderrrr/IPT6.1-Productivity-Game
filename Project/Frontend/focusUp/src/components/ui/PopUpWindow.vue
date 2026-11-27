@@ -19,7 +19,7 @@
         <!-- Title and close-->
         <div class="flex items-center justify-between gap-4 w-full">
           <span class="font-semibold text-lg sm:text-xl break-words">{{ props.title }}</span>
-          <button @click="cancel" class="shrink-0 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] duration-200 transition border-1 border-transparent flex justify-center items-center bg-gray-100 text-gray-400 w-[35px] h-[35px] rounded-lg text-sm cursor-pointer">
+          <button @click="cancel" class="shrink-0 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] duration-200 transition border-1 border-transparent flex justify-center items-center bg-[var(--hover-light-color)] text-[var(--text-color-light)] w-[35px] h-[35px] rounded-lg text-sm cursor-pointer">
             <i class="fa-solid fa-x"></i>
           </button>
         </div>

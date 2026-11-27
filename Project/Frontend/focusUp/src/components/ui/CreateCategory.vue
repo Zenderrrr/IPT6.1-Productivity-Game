@@ -67,7 +67,7 @@ const colors = [
         <input
           required
           v-model="name"
-          class="input-hover w-full px-4 py-3 border border-gray-200 rounded-lg outline-[var(--primary-color)] text-sm sm:text-base"
+          class="input-hover w-full px-4 py-3 border border-[var(--border-color)] rounded-lg outline-[var(--primary-color)] text-sm sm:text-base"
           id="title"
           type="text"
           placeholder="zb. Hobby, Arbeit, Fitness, Lernen ..."
@@ -101,21 +101,21 @@ const colors = [
         <input
           v-model="ownChosenColor"
           @change="chosenColor = ownChosenColor"
-          class="input-hover h-[44px] sm:h-[50px] cursor-pointer w-full px-4 py-3 border border-gray-200 rounded-lg outline-[var(--primary-color)]"
+          class="input-hover h-[44px] sm:h-[50px] cursor-pointer w-full px-4 py-3 border border-[var(--border-color)] rounded-lg outline-[var(--primary-color)]"
           id="title"
           type="color"
           placeholder="zb. Hobby, Arbeit, Fitness, Lernen ..."
         />
       </div>
 
-      <div class="h-0.5 bg-gray-100 w-full"></div>
+      <div class="h-0.5 bg-[var(--hover-light-color)] w-full"></div>
 
       <!-- submit & cancel-->
       <div class="w-full flex flex-col-reverse sm:flex-row justify-end items-stretch sm:items-center gap-2 sm:gap-3">
         <button
           type="button"
           @click="cancel"
-          class="w-full sm:w-auto hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition duration-75 cursor-pointer px-4 py-2 bg-transparent border border-gray-200 rounded-lg text-[var(--text-color-light)] font-semibold text-sm sm:text-base"
+          class="w-full sm:w-auto hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition duration-75 cursor-pointer px-4 py-2 bg-transparent border border-[var(--border-color)] rounded-lg text-[var(--text-color-light)] font-semibold text-sm sm:text-base"
         >
           Cancel
         </button>
@@ -131,8 +131,13 @@ const colors = [
 </template>
 
 <style scoped>
+input {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+}
+
 .category-active {
-  border-color: oklch(55.1% 0.027 264.364);
+  border-color: var(--text-color);
   transform: scale(1.05);
 }
 </style>

@@ -85,7 +85,7 @@ const progress = computed(() => {
           >{{ displayedXP }} / {{ displayedNextLevelXP }} XP</span
         >
       </div>
-      <div class="mt-2 w-full h-3 rounded-full bg-gray-200">
+      <div class="mt-2 w-full h-3 rounded-full bg-[var(--border-color)]">
         <div
           :style="{ width: `${progress}%` }"
           class="h-full bg-linear-to-r from-[var(--primary-color)] to-[var(--secondary-color)] rounded-full"
@@ -106,7 +106,7 @@ const progress = computed(() => {
       </Transition>
 
       <!-- divider-->
-      <div style="--delay: 4.5s" class="appear w-full h-0.5 bg-gray-100 my-4"></div>
+      <div style="--delay: 4.5s" class="appear w-full h-0.5 bg-[var(--hover-light-color)] my-4"></div>
 
       <!-- Continue button-->
       <div

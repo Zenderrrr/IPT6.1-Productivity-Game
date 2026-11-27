@@ -29,7 +29,7 @@ const isMenuOpen = ref(false)
       <!-- Burger -->
       <button
         @click="isMenuOpen = !isMenuOpen"
-        class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition"
+        class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-[var(--hover-light-color)] transition"
       >
         <i
           :class="
@@ -47,7 +47,7 @@ const isMenuOpen = ref(false)
 
       <!-- Avatar -->
       <p
-        class="text-sm bg-linear-to-br from-[var(--primary-color)] to-[var(--secondary-color)] text-[var(--surface-color)] rounded-full w-[35px] h-[35px] flex justify-center items-center"
+        class="text-sm bg-linear-to-br from-[var(--primary-color)] to-[var(--secondary-color)] text-[var(--text-color-white)] rounded-full w-[35px] h-[35px] flex justify-center items-center"
       >
         {{ nameInitials }}
       </p>
@@ -138,7 +138,7 @@ const isMenuOpen = ref(false)
       <div class="flex items-center justify-center gap-5">
         <div class="select-none">
           <p
-            class="text-sm bg-linear-to-br from-[var(--primary-color)] to-[var(--secondary-color)] text-[var(--surface-color)] rounded-full w-[35px] h-[35px] flex justify-center items-center"
+            class="text-sm bg-linear-to-br from-[var(--primary-color)] to-[var(--secondary-color)] text-[var(--text-color-white)] rounded-full w-[35px] h-[35px] flex justify-center items-center"
           >
             {{ nameInitials }}
           </p>
@@ -163,7 +163,7 @@ const isMenuOpen = ref(false)
 }
 
 .mobile-link:hover {
-  background: rgb(243 244 246);
+  background: var(--hover-light-color);
 }
 
 .mobile-menu-enter-active,

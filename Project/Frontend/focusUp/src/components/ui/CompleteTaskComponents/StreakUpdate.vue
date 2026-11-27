@@ -27,8 +27,8 @@ function onSubmit(){
         </div>
 
         <!-- Streak icon-->
-        <div class="stamp z-1 relative w-[90px] h-[90px] sm:w-[100px] sm:h-[100px] flex justify-center items-center text-[45px] sm:text-[50px] bg-orange-100 border border-b-orange-500 text-orange-500 rounded-full mt-5">
-          <div class="absolute w-full h-full ping bg-orange-100 rounded-full z-0"></div>
+        <div class="stamp z-1 relative w-[90px] h-[90px] sm:w-[100px] sm:h-[100px] flex justify-center items-center text-[45px] sm:text-[50px] bg-[color-mix(in_srgb,var(--streak-color)_12%,var(--surface-color))] border border-b-[var(--streak-color)] text-[var(--streak-color)] rounded-full mt-5">
+          <div class="absolute w-full h-full ping bg-[color-mix(in_srgb,var(--streak-color)_12%,var(--surface-color))] rounded-full z-0"></div>
           <i class="fa-solid fa-fire z-20"></i>
         </div>
 
@@ -42,13 +42,13 @@ function onSubmit(){
           <span class="text-sm text-[var(--text-color-light)] font-semibold">Tage in Folge</span>
         </div>
 
-        <div class="appear my-3 flex justify-center items-center gap-2 rounded-full border border-b-green-400 font-semibold text-green-400 px-4 py-2 bg-green-100 text-sm">
+        <div class="appear my-3 flex justify-center items-center gap-2 rounded-full border border-b-[var(--accent-color)] font-semibold text-[var(--accent-color)] px-4 py-2 bg-[color-mix(in_srgb,var(--accent-color)_12%,var(--surface-color))] text-sm">
           <i class="fa-solid fa-crosshairs"></i>
           <span>{{ props.streakCountAfter }} Tage Streak</span>
         </div>
 
         <!-- divider-->
-        <div class="appear w-full h-0.5 bg-gray-100 my-3"></div>
+        <div class="appear w-full h-0.5 bg-[var(--hover-light-color)] my-3"></div>
 
         <!-- Continue button-->
         <div @click="onSubmit" class="appear scale-animation-sm cursor-pointer rounded-lg w-full px-5 py-2 bg-linear-to-r from-[var(--primary-color)] to-[var(--secondary-color)] text-[var(--text-color-white)] flex justify-center items-center">

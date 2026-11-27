@@ -154,7 +154,7 @@ function resetFilters(){
 
 <template>
   <PopUpWindow :style="props.isShown ? '' : 'display: none'" @cancel="onCancel" title="Filter">
-    <div class="h-[1px] w-full bg-gray-200 my-3"></div>
+    <div class="h-[1px] w-full bg-[var(--border-color)] my-3"></div>
     <div>
       <span class="subtitle">Schnellfilter</span>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
@@ -164,7 +164,7 @@ function resetFilters(){
             resetFilters()
           "
           :class="isActive === 'today' ? 'active-quick-filter' : ''"
-          class="hover:bg-gray-100 duration-75 transition flex items-center justify-center gap-2 border border-gray-200 rounded-full px-4 py-2 text-sm cursor-pointer"
+          class="hover:bg-[var(--hover-light-color)] duration-75 transition flex items-center justify-center gap-2 border border-[var(--border-color)] rounded-full px-4 py-2 text-sm cursor-pointer"
         >
           <div class="flex items-center justify-center">
             <i class="fa-regular fa-calendar"></i>
@@ -178,7 +178,7 @@ function resetFilters(){
             resetFilters()
           "
           :class="isActive === 'lowXp' ? 'active-quick-filter' : ''"
-          class="hover:bg-gray-100 duration-75 transition flex items-center justify-center gap-2 border border-gray-200 rounded-full px-4 py-2 text-sm cursor-pointer"
+          class="hover:bg-[var(--hover-light-color)] duration-75 transition flex items-center justify-center gap-2 border border-[var(--border-color)] rounded-full px-4 py-2 text-sm cursor-pointer"
         >
           <div class="flex items-center justify-center">
             <i class="fa-solid fa-battery-quarter"></i>
@@ -192,7 +192,7 @@ function resetFilters(){
             resetFilters()
           "
           :class="isActive === 'highXp' ? 'active-quick-filter' : ''"
-          class="hover:bg-gray-100 duration-75 transition flex items-center justify-center gap-2 border border-gray-200 rounded-full px-4 py-2 text-sm cursor-pointer"
+          class="hover:bg-[var(--hover-light-color)] duration-75 transition flex items-center justify-center gap-2 border border-[var(--border-color)] rounded-full px-4 py-2 text-sm cursor-pointer"
         >
           <div class="flex items-center justify-center">
             <i class="fa-regular fa-star"></i>
@@ -206,7 +206,7 @@ function resetFilters(){
             resetFilters()
           "
           :class="isActive === 'shortTasks' ? 'active-quick-filter' : ''"
-          class="hover:bg-gray-100 duration-75 transition flex items-center justify-center gap-2 border border-gray-200 rounded-full px-4 py-2 text-sm cursor-pointer"
+          class="hover:bg-[var(--hover-light-color)] duration-75 transition flex items-center justify-center gap-2 border border-[var(--border-color)] rounded-full px-4 py-2 text-sm cursor-pointer"
         >
           <div class="flex items-center justify-center">
             <i class="fa-solid fa-exclamation"></i>
@@ -216,13 +216,13 @@ function resetFilters(){
       </div>
     </div>
 
-    <div class="h-[1px] w-full bg-gray-200 my-4"></div>
+    <div class="h-[1px] w-full bg-[var(--border-color)] my-4"></div>
 
     <div class="mt-3">
       <button
         @click="
           isExtended = !isExtended"
-        class="flex items-center justify-between gap-2 w-full cursor-pointer hover:bg-gray-100 duration-75 transition rounded-lg py-2"
+        class="flex items-center justify-between gap-2 w-full cursor-pointer hover:bg-[var(--hover-light-color)] duration-75 transition rounded-lg py-2"
       >
         <span class="subtitle">Erweiterter Filter</span>
         <i v-if="!isExtended" class="fa-solid fa-angle-down"></i>
@@ -348,7 +348,7 @@ function resetFilters(){
           <span class="subtitle">Zeitraum</span>
           <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 mt-2">
             <div
-              class="w-full cursor-pointer flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg border border-gray-200"
+              class="w-full cursor-pointer flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg border border-[var(--border-color)]"
             >
               <input
                 v-model="selectedFromDate"
@@ -364,7 +364,7 @@ function resetFilters(){
             </div>
 
             <div
-              class="w-full cursor-pointer flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg border border-gray-200"
+              class="w-full cursor-pointer flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg border border-[var(--border-color)]"
             >
               <input
                 v-model="selectedToDate"
@@ -376,21 +376,21 @@ function resetFilters(){
         </div>
       </div>
 
-      <div class="w-full h-[1px] bg-gray-200 rounded-full my-5"></div>
+      <div class="w-full h-[1px] bg-[var(--border-color)] rounded-full my-5"></div>
 
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-3">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 items-center justify-center gap-2 w-full sm:w-auto">
           <button
             @click="resetFilters"
-            class="hover:bg-red-100 hover:border-red-500 hover:text-red-500 transition duration-75 cursor-pointer px-3 py-2 text-[var(--text-color-light)] border border-gray-200 rounded-lg text-xs"
+            class="hover:bg-[color-mix(in_srgb,var(--error-color)_12%,var(--surface-color))] hover:border-[var(--error-color)] hover:text-[var(--error-color)] transition duration-75 cursor-pointer px-3 py-2 text-[var(--text-color-light)] border border-[var(--border-color)] rounded-lg text-xs"
           >
             Alles zurücksetzen
           </button>
 
           <button
             @click="onSubmit"
-            class="hover:bg-[var(--primary-color-light)] hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition duration-75 cursor-pointer px-3 py-2 text-[var(--text-color-light)] border border-gray-200 rounded-lg text-xs"
+            class="hover:bg-[var(--primary-color-light)] hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition duration-75 cursor-pointer px-3 py-2 text-[var(--text-color-light)] border border-[var(--border-color)] rounded-lg text-xs"
           >
             Anwenden
           </button>
